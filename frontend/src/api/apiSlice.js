@@ -1,9 +1,12 @@
 import { createApi, fetchBaseQuery, retry } from '@reduxjs/toolkit/query/react';
 
+// Use environment variable for API URL, fallback to relative path for development
+const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+
 export const apiSlice = createApi({
     reducerPath: 'api',
     baseQuery: retry(fetchBaseQuery({
-        baseUrl: '/api',
+        baseUrl: API_BASE_URL,
         credentials: 'include',
         prepareHeaders: (headers, { getState }) => {
             // Try Redux store first

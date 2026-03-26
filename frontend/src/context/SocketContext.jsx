@@ -16,7 +16,8 @@ export const SocketProvider = ({ children }) => {
     useEffect(() => {
         // We only want to establish the connection once we have a user
         if (isAuthenticated && user && token) {
-            const newSocket = io(import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:5000', {
+            const socketUrl = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+            const newSocket = io(socketUrl, {
                 transports: ['websocket', 'polling'],
                 autoConnect: true,
                 auth: { token }
